@@ -1456,6 +1456,223 @@ svg.lucide {
     scroll-behavior: auto !important;
   }
 }
+
+   /* ============================================================
+   FIX: SHEET BỊ TRÀN / KHÔNG CUỘN ĐƯỢC
+   ============================================================ */
+.sheet-overlay { height: 100dvh; }
+
+.sheet {
+  max-height: calc(100dvh - 16px - env(safe-area-inset-top, 0px));
+  overflow: hidden;
+}
+
+#txForm {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.sheet-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sheet-footer {
+  flex: 0 0 auto;
+  padding-bottom: calc(18px + var(--safe-bottom));
+}
+
+/* ============================================================
+   LIQUID GLASS
+   ============================================================ */
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.42);
+  --glass-bg-strong: rgba(255, 255, 255, 0.62);
+  --glass-edge: rgba(255, 255, 255, 0.65);
+  --glass-hi: rgba(255, 255, 255, 0.95);
+  --glass-lo: rgba(255, 255, 255, 0.25);
+  --glass-shadow: 0 10px 32px rgba(28, 27, 25, 0.10), 0 1px 3px rgba(28, 27, 25, 0.06);
+  --glass-blur: blur(22px) saturate(180%);
+  --glass-blur-strong: blur(34px) saturate(190%);
+  --glass-field: rgba(255, 255, 255, 0.45);
+}
+
+[data-theme="dark"] {
+  --glass-bg: rgba(44, 44, 41, 0.45);
+  --glass-bg-strong: rgba(36, 36, 34, 0.68);
+  --glass-edge: rgba(255, 255, 255, 0.16);
+  --glass-hi: rgba(255, 255, 255, 0.38);
+  --glass-lo: rgba(255, 255, 255, 0.07);
+  --glass-shadow: 0 12px 36px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.35);
+  --glass-field: rgba(255, 255, 255, 0.06);
+}
+
+/* Nền màu mờ để kính có thứ để khúc xạ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -10%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(42vmax 42vmax at 12% 8%, rgba(106, 133, 101, 0.38), transparent 62%),
+    radial-gradient(46vmax 46vmax at 92% 28%, rgba(201, 167, 107, 0.30), transparent 62%),
+    radial-gradient(52vmax 52vmax at 28% 96%, rgba(176, 96, 90, 0.24), transparent 62%);
+}
+[data-theme="dark"] body::before {
+  background:
+    radial-gradient(42vmax 42vmax at 12% 8%, rgba(143, 174, 135, 0.22), transparent 62%),
+    radial-gradient(46vmax 46vmax at 92% 28%, rgba(212, 167, 90, 0.16), transparent 62%),
+    radial-gradient(52vmax 52vmax at 28% 96%, rgba(212, 130, 124, 0.16), transparent 62%);
+}
+
+/* Lớp kính chung */
+.stat,
+.budget-card,
+.summary-card,
+.top-cat-card,
+.settings-card,
+.empty-icon,
+.top-nav,
+.chip,
+.search-bar input,
+.filter-selects select,
+.month-input,
+.segmented,
+.category-item,
+.fab,
+.bottom-nav,
+.toast {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: none;
+  box-shadow:
+    inset 0 1px 0 var(--glass-hi),
+    inset 0 0 0 1px var(--glass-edge),
+    inset 0 -1px 0 var(--glass-lo),
+    inset 0 0 18px var(--glass-lo),
+    var(--glass-shadow);
+}
+
+/* Kính dày hơn cho sheet / dialog */
+.sheet,
+.dialog {
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-blur-strong);
+  backdrop-filter: var(--glass-blur-strong);
+  box-shadow:
+    inset 0 1px 0 var(--glass-hi),
+    inset 0 0 0 1px var(--glass-edge),
+    inset 0 0 24px var(--glass-lo),
+    0 24px 70px rgba(0, 0, 0, 0.22);
+}
+.sheet-footer {
+  background: transparent;
+  border-top: 1px solid var(--glass-edge);
+}
+
+/* Ô nhập liệu */
+.form-field input[type="text"],
+.form-field input[type="date"],
+.form-field textarea,
+.dialog input {
+  background: var(--glass-field);
+  border: none;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08), inset 0 0 0 1px var(--glass-edge);
+}
+.form-field input:focus,
+.form-field textarea:focus,
+.dialog input:focus {
+  background: var(--glass-bg);
+  box-shadow: inset 0 0 0 1px var(--accent), 0 0 0 3px var(--accent-soft);
+}
+
+/* Header + nhóm ngày dính */
+.app-header {
+  background: linear-gradient(to bottom, var(--bg-translucent), transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+}
+.tx-group-header {
+  background: var(--bg-translucent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* Thanh điều hướng dưới: viên thuốc nổi */
+.bottom-nav {
+  left: 14px;
+  right: 14px;
+  bottom: calc(10px + var(--safe-bottom));
+  padding: 6px;
+  border-radius: 30px;
+}
+.bottom-nav button { border-radius: 24px; }
+.bottom-nav button.active {
+  background: var(--glass-bg-strong);
+  box-shadow: inset 0 1px 0 var(--glass-hi), inset 0 0 0 1px var(--glass-edge), 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.fab { bottom: calc(96px + var(--safe-bottom)); border-radius: 50%; color: var(--text); }
+
+/* Nút / chip đang chọn */
+.top-nav button.active,
+.chip.active {
+  background: var(--glass-bg-strong);
+  color: var(--text);
+  box-shadow: inset 0 1px 0 var(--glass-hi), inset 0 0 0 1px var(--glass-edge), 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.segmented button.active {
+  background: var(--glass-bg-strong);
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.category-item.active {
+  background: var(--accent-soft);
+  box-shadow: inset 0 1px 0 var(--glass-hi), inset 0 0 0 1.5px var(--accent);
+}
+.category-item .cat-icon { background: var(--glass-field); }
+
+/* Nút ghost trong suốt */
+.btn-ghost {
+  background: var(--glass-bg);
+  box-shadow: inset 0 1px 0 var(--glass-hi), inset 0 0 0 1px var(--glass-edge);
+}
+.btn-ghost.danger { background: var(--danger-soft); }
+.icon-btn:hover { background: var(--glass-bg); }
+
+/* Overlay nhẹ hơn để thấy kính */
+.sheet-overlay,
+.dialog-overlay {
+  background: rgba(20, 20, 18, 0.28);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* Toast */
+.toast { color: var(--text); background: var(--glass-bg-strong); }
+
+/* Fallback */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .stat, .budget-card, .summary-card, .top-cat-card, .settings-card,
+  .top-nav, .bottom-nav, .sheet, .dialog, .toast, .fab, .chip {
+    background: var(--surface);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .stat, .budget-card, .summary-card, .top-cat-card, .settings-card,
+  .top-nav, .bottom-nav, .sheet, .dialog, .toast, .fab, .chip {
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
 </style>
 </head>
 <body>
